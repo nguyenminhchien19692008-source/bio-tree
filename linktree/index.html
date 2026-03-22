@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16maytunem</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* STARS */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('banner.jpg') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.45);
+}
+
+/* AVATAR */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.85);
+  background: url('avatar.jpg') center/cover;
+  box-shadow: 0 0 25px rgba(0,200,255,0.35);
+  z-index:2;
+}
+
+.name {margin-top:10px;font-size:20px;z-index:2;}
+.bio {opacity:0.75;margin-bottom:8px;z-index:2;}
+
+/* STEAM PRO */
+.steam-icon {
+  margin-top: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+  transition: 0.3s;
+}
+.steam-icon i { color:#66c0f4; }
+.steam-icon:hover {
+  background:#171a21;
+  box-shadow:0 0 15px #66c0f4;
+  transform:scale(1.08);
+}
+
+/* DISCORD CARD */
+.card {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  z-index:2;
+}
+.card img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+#game {
+  font-size: 12px;
+  color: #60a5fa;
+}
+
+#spotify {
+  font-size: 11px;
+  color: #1db954;
+}
+
+/* LINKS PRO */
+.links {
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto;
+  width: 85%;
+  padding: 14px;
+  border-radius: 999px;
+
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+
+  color: white;
+  text-decoration: none;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  transition: all 0.25s ease;
+}
+
+.link:hover {
+  transform: scale(1.04);
+}
+
+/* APP COLORS + GLOW */
+.facebook {background: rgba(24,119,242,0.25);}
+.facebook:hover {
+  background:#1877f2;
+  box-shadow:0 0 18px rgba(24,119,242,0.7);
+}
+
+.instagram {background: rgba(221,42,123,0.25);}
+.instagram:hover {
+  background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+  box-shadow:0 0 18px rgba(221,42,123,0.7);
+}
+
+.tiktok {background: rgba(0,0,0,0.5);}
+.tiktok:hover {
+  background:#000;
+  box-shadow:0 0 18px rgba(255,255,255,0.4);
+}
+
+.locket {background: rgba(245,158,11,0.3);}
+.locket:hover {
+  background:linear-gradient(135deg,#f59e0b,#fbbf24);
+  box-shadow:0 0 18px rgba(251,191,36,0.7);
+}
+.locket i {color:#fbbf24;}
+
+/* CLICK EFFECT */
+.link:active {
+  transform: scale(0.97);
+}
+
+/* MUSIC */
+#musicBtn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  z-index:3;
+}
+.spin {animation: spin 3s linear infinite;}
+@keyframes spin {100%{transform:rotate(360deg);}}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3">
+</audio>
+
+<div class="hero">
+
+<div class="avatar"></div>
+<div class="name">🌙 16maytunem</div>
+<div class="bio">just vibing in blue nights ✨</div>
+
+<a class="steam-icon" href="https://steamcommunity.com/profiles/76561199529772080/" target="_blank">
+<i class="fab fa-steam-symbol"></i>
+</a>
+
+<div class="card">
+<img id="discordAvatar">
+<div>
+<div>16_maytunemne</div>
+<div id="discordStatus"></div>
+<div id="game"></div>
+<div id="spotify"></div>
+</div>
+</div>
+
+</div>
+
+<div class="links">
+<a class="link facebook" href="https://www.facebook.com/16maytunem08/"><i class="fab fa-facebook"></i> Facebook</a>
+<a class="link instagram" href="https://www.instagram.com/16maytunem08/"><i class="fab fa-instagram"></i> Instagram</a>
+<a class="link tiktok" href="https://www.tiktok.com/@tuananhne08hihi"><i class="fab fa-tiktok"></i> TikTok</a>
+<a class="link locket" href="https://locket.cam/alibabaskibidi_1605"><i class="fas fa-heart"></i> Locket</a>
+</div>
+
+<button id="musicBtn">💿</button>
+
+<script>
+// MUSIC
+let music=document.getElementById("bgMusic");
+let btn=document.getElementById("musicBtn");
+let playing=false;
+
+async function tryAutoPlay(){
+ try{
+  await music.play();
+  btn.classList.add("spin");
+  playing=true;
+ }catch{}
+}
+tryAutoPlay();
+
+function enableMobile(){
+ if(!playing){
+  music.play();
+  btn.classList.add("spin");
+  playing=true;
+ }
+}
+document.addEventListener("touchstart",enableMobile,{once:true});
+document.addEventListener("click",enableMobile,{once:true});
+
+btn.onclick=()=>{
+ if(!playing){
+  music.play();
+  btn.classList.add("spin");
+ }else{
+  music.pause();
+  btn.classList.remove("spin");
+ }
+ playing=!playing;
+};
+
+// DISCORD
+const userId="1457769514975363348";
+
+async function loadDiscord(){
+ let r=await fetch(`https://api.lanyard.rest/v1/users/${userId}`);
+ let d=(await r.json()).data;
+
+ document.getElementById("discordAvatar").src =
+ `https://cdn.discordapp.com/avatars/${userId}/${d.discord_user.avatar}.png`;
+
+ document.getElementById("discordStatus").innerText = d.discord_status;
+
+ let game = d.activities.find(a => a.type === 0);
+ document.getElementById("game").innerText = game ? "🎮 "+game.name : "";
+
+ if(d.spotify){
+  document.getElementById("spotify").innerHTML =
+  "🎧 "+d.spotify.song+"<br>👤 "+d.spotify.artist;
+ } else {
+  document.getElementById("spotify").innerHTML="";
+ }
+}
+
+setInterval(loadDiscord,10000);
+loadDiscord();
+
+// STARS
+const c=document.getElementById("stars");
+const ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+
+let mx=0,my=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+
+let stars=[];
+for(let i=0;i<80;i++){
+ stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,size:Math.random()*2,speed:Math.random()*0.3,depth:Math.random()*2});
+}
+
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  let ox=(mx-innerWidth/2)*0.0005*s.depth;
+  let oy=(my-innerHeight/2)*0.0005*s.depth;
+  ctx.beginPath();
+  ctx.arc(s.x+ox,s.y+oy,s.size,0,Math.PI*2);
+  ctx.fillStyle="white";
+  ctx.fill();
+  s.y+=s.speed;
+  if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth;}
+ });
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
